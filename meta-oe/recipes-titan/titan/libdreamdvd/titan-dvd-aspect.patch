@@ -10,7 +10,7 @@
  /* 
 --- a/main.c
 +++ b/main.c
-@@ -504,6 +504,11 @@
+@@ -503,6 +503,11 @@
  	*width = pconfig->last_size.width;
  	*height = pconfig->last_size.height;
  	*aspect = pconfig->last_size.aspect;
