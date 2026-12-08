@@ -22,4 +22,3 @@
 +}
 +
  void ddvd_get_last_progressive(struct ddvd *pconfig, int *progressive)
-
