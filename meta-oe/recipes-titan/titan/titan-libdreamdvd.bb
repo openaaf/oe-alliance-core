@@ -38,7 +38,7 @@ do_configure() {
     aclocal -I ${STAGING_DIR_TARGET}/usr/share/aclocal
     autoconf
     automake --foreign --add-missing
-    ./configure --host=${HOST_SYS} --build=${BUILD_SYS} --prefix=/usr
+    ./configure --host=${HOST_SYS} --build=${BUILD_SYS} --prefix=
 }
 
 do_compile() {
