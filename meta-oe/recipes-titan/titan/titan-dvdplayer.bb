@@ -14,8 +14,12 @@ PV = "${@bb.fetch2.get_srcrev(d)}"
 SVNDIR = "svn/${PN}"
 SRC_URI = "svn://svn.dyndns.tv/svn/titan;module=libdreamdvd;protocol=http;user=buildbin;pswd=buildbin;externals=allowed"
 
-DEPENDS = "libdvdnav libdvdread"
-RDEPENDS:${PN} = "libdvdnav libdvdread"
+DEPENDS = "libdvdnav libdvdread libdvdcss"
+RDEPENDS:${PN} = "libdvdnav libdvdread libdvdcss"
+RRECOMMENDS:${PN} = " \
+    kernel-module-cdrom \
+    kernel-module-sr-mod \
+"
 
 S = "${UNPACKDIR}/libdreamdvd"
 

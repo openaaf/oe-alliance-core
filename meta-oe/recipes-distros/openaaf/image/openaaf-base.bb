@@ -98,6 +98,8 @@ RDEPENDS:${PN} = "\
 	kernel-module-pl2303 \
 	kernel-module-belkin-sa \
 	kernel-module-keyspan \
+	kernel-module-cdrom \
+	kernel-module-sr-mod \
 	libdreamdvd \
 	libdvdcss \
 	module-init-tools-depmod \

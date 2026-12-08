@@ -21,7 +21,7 @@ DEPENDS = " \
 	libpng \
 	jpeg \
 	rtmpdump \
-	libdreamdvd \
+	titan-libdreamdvd \
 	openssl \
     exteplayer3 \
 	titan-libeplayer3 \
@@ -154,7 +154,7 @@ CFLAGS:append:sh4 = " \
 	-I${STAGING_KERNEL_DIR}/extra/bpamem \
 	"
 
-CFLAGS:append:sh4 = " -DDVDPLAYER"
+CFLAGS:append = " -DDVDPLAYER"
 
 CFLAGS:append:arm = " -DARM -DMIPSEL"
 CFLAGS:append:arm:dm900 = " -DDREAMBOX -DCONFIG_ION"
