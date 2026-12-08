@@ -43,7 +43,7 @@ do_compile() {
     make
 }
 
-FILES:${PN} = "${libdir}"
+FILES:${PN} = "${libdir} ${base_libdir}"
 
 do_install() {
     cd ${S}
