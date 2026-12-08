@@ -21,7 +21,7 @@ DEPENDS = " \
 	libpng \
 	jpeg \
 	rtmpdump \
-	titan-libdreamdvd \
+	libdreamdvd \
 	openssl \
     exteplayer3 \
 	titan-libeplayer3 \
@@ -34,6 +34,7 @@ DEPENDS = " \
 
 DEPENDS:append:sh4 = " \
 	libmme-image \
+    titan-libdreamdvd \
 	"
 
 RDEPENDS:${PN} = " \
@@ -127,6 +128,7 @@ CFLAGS:append = " \
 	-I${STAGING_DIR_TARGET}/usr/include \
 	-I${STAGING_DIR_TARGET}/usr/include/freetype2 \
 	-I${STAGING_DIR_TARGET}/usr/include/openssl \
+	-I${STAGING_DIR_TARGET}/usr/include/dreamdvd \
 	-I${STAGING_DIR_TARGET}/usr/include/libdreamdvd \
 	-I${STAGING_DIR_TARGET}/usr/include/curl \
 	-I${UNPACKDIR}/svn/titan/libdreamdvd \
@@ -176,10 +178,16 @@ CFLAGS:append = " -Wno-format -Wno-address -Wno-use-after-free -Wno-deprecated-d
 
 LDFLAGS:prepend = "${@bb.utils.contains('GST_VERSION', '1.0', ' -lglib-2.0 -lgobject-2.0 -lxml2 -lgstreamer-1.0 ', '', d)}"
 
-LDFLAGS:prepend = " -leplayer3 -lpthread -ldl -lm -lz -lpng -lfreetype -ljpeg -lssl -lcrypto -lcurl -lipkg -rdynamic"
+LDFLAGS:prepend = " -leplayer3 -lpthread -ldl -lm -lz -lpng -lfreetype -ldreamdvd -ljpeg -lssl -lcrypto -lcurl -lipkg -rdynamic"
 LDFLAGS:prepend:sh4 = " -lmmeimage "
 
-LDFLAGS:append = " -L${STAGING_DIR_TARGET}/lib -l:libdreamdvd.so.0"
+#for svn libdreamdvd
+#DEBIAN_NOAUTONAME:${PN} = "1"
+#DEBIAN_NOAUTONAME:${PN}-dev = "1"
+#DEBIAN_NOAUTONAME:${PN}-dbg = "1"
+#DEBIAN_NOAUTONAME:${PN}-staticdev = "1"
+#LDFLAGS:prepend = " -leplayer3 -lpthread -ldl -lm -lz -lpng -lfreetype -ljpeg -lssl -lcrypto -lcurl -lipkg -rdynamic"
+#LDFLAGS:append:sh4 = " -L${STAGING_DIR_TARGET}/lib -l:libdreamdvd.so.0"
 
 SOURCE_FILES = "titan.c"
 
