@@ -46,7 +46,8 @@ do_compile() {
 FILES:${PN} = "${libdir}"
 
 do_install() {
-    oe_runmake install DESTDIR=${D}
+    cd ${S}
+    make install DESTDIR=${D}
     install -d ${D}${includedir}/dreamdvd
     install -m 0644 ${S}/ddvdlib.h ${D}${includedir}/dreamdvd/
 }
