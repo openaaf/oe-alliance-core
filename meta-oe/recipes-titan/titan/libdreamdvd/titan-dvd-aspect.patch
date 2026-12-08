@@ -1,24 +1,21 @@
---- a/ddvdlib.h
-+++ b/ddvdlib.h
-@@ -185,6 +185,7 @@
- #define DDVD_SUPPORTS_PICTURE_INFO 1
+--- ddvdlib.h.orig	2026-12-08 19:54:05.722950597 +0100
++++ ddvdlib.h	2026-12-08 19:54:05.738950351 +0100
+@@ -187,6 +187,7 @@
  void ddvd_get_last_size(struct ddvd *pconfig, int *width, int *height, int *aspect);
  void ddvd_get_last_framerate(struct ddvd *pconfig, int *frate);
  void ddvd_get_last_progressive(struct ddvd *pconfig, int *progressive);
 +int ddvd_get_dvd_aspect(struct ddvd *pconfig);
  
  /* 
---- a/main.c
-+++ b/main.c
-@@ -503,6 +503,11 @@
- 	*width = pconfig->last_size.width;
- 	*height = pconfig->last_size.height;
- 	*aspect = pconfig->last_size.aspect;
+  * functions for clean up AFTER the player had stopped
+--- main.c.orig	2026-12-08 19:54:05.730950474 +0100
++++ main.c	2026-12-08 19:54:05.742950290 +0100
+@@ -3278,3 +3278,8 @@
+ 	return return_code;
  }
  
++
 +int ddvd_get_dvd_aspect(struct ddvd *pconfig)
 +{
 +	return pconfig->last_size.aspect;
 +}
-+
- void ddvd_get_last_progressive(struct ddvd *pconfig, int *progressive)
