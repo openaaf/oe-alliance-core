@@ -1,5 +1,5 @@
---- ddvdlib.h.orig	2026-12-08 19:54:05.722950597 +0100
-+++ ddvdlib.h	2026-12-08 19:54:05.738950351 +0100
+--- a/ddvdlib.h
++++ b/ddvdlib.h
 @@ -187,6 +187,7 @@
  void ddvd_get_last_size(struct ddvd *pconfig, int *width, int *height, int *aspect);
  void ddvd_get_last_framerate(struct ddvd *pconfig, int *frate);
@@ -8,8 +8,8 @@
  
  /* 
   * functions for clean up AFTER the player had stopped
---- main.c.orig	2026-12-08 19:54:05.730950474 +0100
-+++ main.c	2026-12-08 19:54:05.742950290 +0100
+--- a/main.c
++++ b/main.c
 @@ -3278,3 +3278,8 @@
  	return return_code;
  }
