@@ -21,6 +21,10 @@ RRECOMMENDS:${PN} = " \
     kernel-module-sr-mod \
 "
 
+PROVIDES += "libdreamdvd"
+RPROVIDES:${PN} += "libdreamdvd"
+RCONFLICTS:${PN} += "libdreamdvd"
+
 S = "${UNPACKDIR}/libdreamdvd"
 
 CFLAGS:append = " \
