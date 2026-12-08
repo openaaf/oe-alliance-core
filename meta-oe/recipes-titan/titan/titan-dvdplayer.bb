@@ -1,0 +1,49 @@
+SUMMARY = "DreamDVD library for TitanNit"
+SECTION = "multimedia"
+LICENSE = "GPLv2"
+require conf/license/license-gplv2.inc
+
+PACKAGE_ARCH = "${MACHINE_ARCH}"
+
+inherit autotools pkgconfig
+
+PREMIRRORS = ""
+SRCREV = "${AUTOREV}"
+PV = "${@bb.fetch2.get_srcrev(d)}"
+
+SVNDIR = "svn/${PN}"
+SRC_URI = "svn://svn.dyndns.tv/svn/titan;module=libdreamdvd;protocol=http;user=buildbin;pswd=buildbin;externals=allowed"
+
+DEPENDS = "libdvdnav libdvdread"
+RDEPENDS:${PN} = "libdvdnav libdvdread"
+
+S = "${UNPACKDIR}/libdreamdvd"
+
+CFLAGS:append = " \
+    -Wno-implicit-function-declaration -Wno-incompatible-pointer-types \
+"
+
+do_configure() {
+    cd ${S}
+    if [ ! -d m4 ]; then mkdir m4; fi
+    libtoolize --force
+    aclocal -I ${STAGING_DIR_TARGET}/usr/share/aclocal
+    autoconf
+    automake --foreign --add-missing
+    ./configure --host=${HOST_SYS} --build=${BUILD_SYS} --prefix=/usr
+}
+
+do_compile() {
+    cd ${S}
+    make clean
+    make
+}
+
+FILES:${PN} = "${libdir}"
+
+do_install() {
+    oe_runmake install DESTDIR=${D}
+    install -d ${D}${includedir}/dreamdvd
+    install -m 0644 ${S}/ddvdlib.h ${D}${includedir}/dreamdvd/
+}
+
