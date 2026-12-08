@@ -100,8 +100,8 @@ RDEPENDS:${PN} = "\
 	kernel-module-keyspan \
 	kernel-module-cdrom \
 	kernel-module-sr-mod \
-    libdvdnav \
-	libdreamdvd \
+	libdvdnav \
+	libdvdread \
 	libdvdcss \
 	module-init-tools-depmod \
 	modutils-loadscript \
