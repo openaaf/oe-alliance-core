@@ -1,44 +1,25 @@
 --- a/ddvdlib.h
 +++ b/ddvdlib.h
-@@ -170,6 +170,8 @@
- // get resume position
- void ddvd_get_resume_pos(struct ddvd *playerconfig, struct ddvd_resume *resume_info);
-
-+int ddvd_get_dvd_aspect(struct ddvd *playerconfig);
-+
- #ifdef __cplusplus
- }
- #endif
---- a/main.h
-+++ b/main.h
-@@ -215,6 +215,7 @@
- 	int key_pipe[2];
- 	int message_pipe[2];
- 	struct ddvd_resume resume_info;
-+	int dvd_aspect;
- };
-
- // internal functions
+@@ -185,6 +185,7 @@
+ #define DDVD_SUPPORTS_PICTURE_INFO 1
+ void ddvd_get_last_size(struct ddvd *pconfig, int *width, int *height, int *aspect);
+ void ddvd_get_last_framerate(struct ddvd *pconfig, int *frate);
+ void ddvd_get_last_progressive(struct ddvd *pconfig, int *progressive);
++int ddvd_get_dvd_aspect(struct ddvd *pconfig);
+ 
+ /* 
 --- a/main.c
 +++ b/main.c
-@@ -350,6 +350,11 @@
- 	playerconfig->resume_info = resume_info;
+@@ -504,6 +504,11 @@
+ 	*width = pconfig->last_size.width;
+ 	*height = pconfig->last_size.height;
+ 	*aspect = pconfig->last_size.aspect;
  }
-
-+int ddvd_get_dvd_aspect(struct ddvd *playerconfig)
+ 
++int ddvd_get_dvd_aspect(struct ddvd *pconfig)
 +{
-+	return playerconfig->dvd_aspect;
++	return pconfig->last_size.aspect;
 +}
 +
- // main player loop
- enum ddvd_result ddvd_run(struct ddvd *playerconfig)
- {
-@@ -1020,6 +1025,7 @@
- 					case DVDNAV_VTS_CHANGE:
- 					{
- 						int aspect = dvdnav_get_video_aspect(dvdnav);
-+						playerconfig->dvd_aspect = aspect;
- 						if (aspect == 0)
- 							ddvd_set_aspect(playerconfig, 0);
- 						else if (aspect >= 2)
+ void ddvd_get_last_progressive(struct ddvd *pconfig, int *progressive)
 
