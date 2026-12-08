@@ -24,7 +24,7 @@ RRECOMMENDS:${PN} = " \
 S = "${UNPACKDIR}/libdreamdvd"
 
 CFLAGS:append = " \
-    -Wno-implicit-function-declaration -Wno-incompatible-pointer-types \
+    -fcommon -Wno-implicit-function-declaration -Wno-incompatible-pointer-types \
 "
 
 do_configure() {
