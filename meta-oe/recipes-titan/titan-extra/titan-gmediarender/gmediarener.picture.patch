@@ -198,8 +198,8 @@ index e144d5f..f59414b 100644
 +++ b/src/output_gstreamer.c
 @@ -36,6 +36,9 @@
  #include <string.h>
+ #include <strings.h>
  #include <unistd.h>
- #include <inttypes.h>
 +// obi start
 +#include <fcntl.h>
 +// obi end
