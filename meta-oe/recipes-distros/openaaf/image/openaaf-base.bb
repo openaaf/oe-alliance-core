@@ -98,8 +98,6 @@ RDEPENDS:${PN} = "\
 	kernel-module-pl2303 \
 	kernel-module-belkin-sa \
 	kernel-module-keyspan \
-	kernel-module-cdrom \
-	kernel-module-sr-mod \
 	libdvdnav \
 	libdvdread \
 	libdvdcss \
@@ -221,6 +219,8 @@ NORMAL_GUI = "\
 # by including the corresponding kernel modules.
 # So far these are xfs and vfat and their dependencies
 RRECOMMENDS:${PN} = "\
+	kernel-module-cdrom \
+	kernel-module-sr-mod \
     kernel-module-xfs \
     kernel-module-exportfs \
     kernel-module-fat \
